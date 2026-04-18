@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mech Pro India | Precision Engineering</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root { --brand-green: #1e9e5a; --brand-dark: #111; --text-gray: #666; --bg-light: #f7f7f7; }
+      body { background: #f0f0f0; padding: 20px; font-family: sans-serif; }
+
+      .site { background: #fff; color: #111; border-radius: 12px; overflow: hidden; max-width: 1200px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+      /* NAVIGATION */
+      .nav { background: #fff; border-bottom: 1px solid #e8e8e8; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+      .nav-logo { color: #111; font-size: 15px; font-weight: 500; letter-spacing: 1.5px; }
+      .nav-logo span { color: var(--brand-green); }
+      .nav-links { display: flex; gap: 24px; }
+      .nav-links a { color: #666; font-size: 13px; text-decoration: none; transition: color 0.2s; }
+      .nav-links a:hover { color: var(--brand-green); }
+      .nav-cta { background: #111; color: #fff; border: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+
+      /* HERO SECTION */
+      .hero { position: relative; padding: 4rem 2rem 3rem; border-bottom: 1px solid #e8e8e8; min-height: 280px; display: flex; align-items: center; }
+      .hero-bg { position: absolute; inset: 0; background: url('https://unsplash.com') center/cover no-repeat; }
+      .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.72); }
+      .hero-content { position: relative; z-index: 1; }
+      .hero-tag { display: inline-block; background: #1e9e5a22; color: #4cdb8a; font-size: 11px; padding: 4px 12px; border-radius: 100px; border: 1px solid #1e9e5a55; margin-bottom: 1.2rem; letter-spacing: 1.5px; }
+      .hero h1 { font-size: 30px; font-weight: 500; color: #fff; line-height: 1.3; margin-bottom: 1rem; max-width: 460px; }
+      .hero h1 em { color: #4cdb8a; font-style: normal; }
+      .hero p { font-size: 14px; color: #bbb; line-height: 1.8; max-width: 400px; margin-bottom: 1.8rem; }
+      .hero-btns { display: flex; gap: 12px; }
+      .btn-primary { background: var(--brand-green); color: #fff; border: none; padding: 10px 22px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+      .btn-secondary { background: transparent; color: #ccc; border: 1px solid #555; padding: 10px 22px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+
+      /* STATS */
+      .stats { background: var(--bg-light); border-bottom: 1px solid #e8e8e8; padding: 1.5rem 2rem; display: grid; grid-template-columns: repeat(4, 1fr); }
+      .stat { padding: 0 1.5rem; border-right: 1px solid #e0e0e0; }
+      .stat:first-child { padding-left: 0; }
+      .stat:last-child { border-right: none; }
+      .stat-num { font-size: 22px; font-weight: 500; color: var(--brand-green); }
+      .stat-label { font-size: 12px; color: #888; margin-top: 2px; }
+
+      /* GENERIC SECTION STYLING */
+      .section { padding: 3.5rem 2rem; border-bottom: 1px solid #e8e8e8; }
+      .section-alt { background: var(--bg-light); }
+      .section-label { font-size: 11px; color: var(--brand-green); letter-spacing: 2px; margin-bottom: 0.4rem; font-weight: bold; }
+      .section-title { font-size: 22px; font-weight: 500; color: #111; margin-bottom: 2rem; }
+
+      /* SERVICES */
+      .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .service-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; overflow: hidden; }
+      .service-card-img { height: 100px; overflow: hidden; }
+      .service-card-img img { width: 100%; height: 100%; object-fit: cover; }
+      .service-body { padding: 16px; }
+      .service-icon { width: 32px; height: 32px; background: #1e9e5a14; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-size: 14px; }
+      .service-body h3 { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 8px; }
+      .service-body p { font-size: 12px; color: #666; line-height: 1.6; }
+
+      /* PROJECTS */
+      .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .project-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; overflow: hidden; }
+      .project-img { height: 140px; overflow: hidden; position: relative; }
+      .project-img img { width: 100%; height: 100%; object-fit: cover; }
+      .project-img-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.2); }
+      .project-img-client { position: absolute; bottom: 10px; left: 10px; z-index: 1; font-size: 10px; font-weight: bold; color: #fff; background: rgba(0,0,0,0.6); padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+      .project-body { padding: 16px; }
+      .project-tag { font-size: 10px; color: #166e3e; background: #1e9e5a18; padding: 2px 8px; border-radius: 100px; display: inline-block; margin-bottom: 8px; font-weight: 600; }
+      .project-body h3 { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 6px; }
+      .project-body p { font-size: 12px; color: #666; line-height: 1.6; }
+
+      /* CONTACT */
+      .contact-section { padding: 4rem 2rem; background: #111; color: #fff; }
+      .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+      .contact-info p { font-size: 14px; color: #999; line-height: 1.8; margin-bottom: 2rem; }
+      .contact-detail { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 15px; }
+      .contact-dot { width: 8px; height: 8px; background: var(--brand-green); border-radius: 50%; margin-top: 6px; }
+      .contact-detail span { font-size: 13px; color: #ccc; }
+      .form-group { margin-bottom: 12px; }
+      .form-group input, .form-group textarea { width: 100%; background: #1e1e1e; border: 1px solid #333; border-radius: 6px; padding: 12px; color: #fff; font-size: 13px; }
+      .form-group textarea { height: 100px; resize: none; }
+      .form-submit { background: var(--brand-green); color: #fff; border: none; padding: 12px; border-radius: 6px; font-size: 13px; cursor: pointer; width: 100%; font-weight: 600; }
+
+      /* FOOTER */
+      .footer { background: #0a0a0a; border-top: 1px solid #222; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+      .footer-logo { color: #fff; font-size: 13px; font-weight: 500; letter-spacing: 1px; }
+      .footer-logo span { color: var(--brand-green); }
+      .footer-text { font-size: 11px; color: #555; }
+
+      @media (max-width: 900px) {
+        .services-grid, .projects-grid, .stats, .contact-grid { grid-template-columns: 1fr 1fr; }
+        .nav-links { display: none; }
+      }
+    </style>
+</head>
+<body>
+
+<div class="site">
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <div class="nav-logo">MECH <span>PRO INDIA</span></div>
+    <div class="nav-links">
+      <a href="#">Home</a><a href="#">About</a><a href="#">Services</a><a href="#">Projects</a><a href="#">Contact</a>
+    </div>
+    <button class="nav-cta">Get a quote</button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">MECHANICAL ENGINEERING SOLUTIONS</div>
+      <h1>Precision <em>engineering</em><br>built for India</h1>
+      <p>From concept to completion — delivering world-class mechanical design, analysis, and manufacturing support for industries across India.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">View our work</button>
+        <button class="btn-secondary">Contact us →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Projects completed</div></div>
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years experience</div></div>
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Industry clients</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">States served</div></div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="section section-alt">
+    <div class="section-label">OUR EXPERTISE</div>
+    <h2 class="section-title">End-to-End Mechanical Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-card-img"><img src="https://unsplash.com" alt="CAD"></div>
+        <div class="service-body">
+          <div class="service-icon">⚙️</div>
+          <h3>3D Modeling & CAD</h3>
+          <p>Detailed technical drawings and complex assembly modeling for prototyping.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-img"><img src="https://unsplash.com" alt="FEA"></div>
+        <div class="service-body">
+          <div class="service-icon">📊</div>
+          <h3>FEA & CFD Analysis</h3>
+          <p>Advanced structural and fluid simulations to validate design integrity.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-img"><img src="https://unsplash.com" alt="Production"></div>
+        <div class="service-body">
+          <div class="service-icon">🏭</div>
+          <h3>Manufacturing</h3>
+          <p>Seamless transition from design to production with technical oversight.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-img"><img src="https://unsplash.com" alt="Robotics"></div>
+        <div class="service-body">
+          <div class="service-icon">🤖</div>
+          <h3>Process Automation</h3>
+          <p>Custom industrial robotics and smart factory workflow integration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="section-label">PORTFOLIO</div>
+    <h2 class="section-title">Recent Flagship Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-img">
+          <img src="https://unsplash.com" alt="Turbine">
+          <div class="project-img-client">IndoPower Corp</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">Energy</div>
+          <h3>Turbine Component Redesign</h3>
+          <p>Optimizing high-pressure components to improve thermal efficiency by 12%.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="https://unsplash.com" alt="EV Chassis">
+          <div class="project-img-client">SwiftAuto Ltd</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">Automotive</div>
+          <h3>EV Modular Chassis</h3>
+          <p>Development of a lightweight aluminum frame for next-gen electric vehicles.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="https://unsplash.com" alt="Automation">
+          <div class="project-img-client">MegaFab India</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">Robotics</div>
+          <h3>6-Axis Robotic Cell</h3>
+          <p>End-to-end automation of a high-speed welding line for heavy machinery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section">
+    <div class="section-label">CONTACT US</div>
+    <h2 class="section-title" style="color: white;">Let's build the future together</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Expert consulting for your engineering challenges. We respond to all inquiries within 24 business hours.</p>
+        <div class="contact-detail">
+          <div class="contact-dot"></div>
+          <span><strong>Office:</strong> Plot 45, MIDC Industrial Area, Pune, Maharashtra</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-dot"></div>
+          <span><strong>Email:</strong> projects@mechproindia.com</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-dot"></div>
+          <span><strong>Support:</strong> +91 (020) 2544-XXXX</span>
+        </div>
+      </div>
+      <form class="contact-form">
+        <div class="form-group"><input type="text" placeholder="Your Name"></div>
+        <div class="form-group"><input type="email" placeholder="Business Email"></div>
+        <div class="form-group"><textarea placeholder="Describe your project needs..."></textarea></div>
+        <button class="form-submit" type="button">Request a Quote</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">MECH <span>PRO INDIA</span></div>
+    <div class="footer-text">© 2026 Mech Pro India. ISO 9001:2015 Certified.</div>
+  </footer>
+</div>
+
+</body>
+</html>
